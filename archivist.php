@@ -87,6 +87,9 @@ if (!class_exists('archivist')) {
         public static $settings;
 
         private static $classobj;
+        private $shortcode_attributes;
+        private $pagination;
+        private $controls;
 
         public function __construct()
         {

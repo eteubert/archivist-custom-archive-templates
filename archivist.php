@@ -249,6 +249,12 @@ if (!class_exists('archivist')) {
 
         public function set_post_status_parameters($parameters, $template)
         {
+            // If the query already includes a post_status entry (aka the user has provided one in
+            // the query argument of the shortcode) don't override it.
+            if (array_key_exists('post_status', $parameters)) {
+                return $parameters;
+            }
+
             $parameters['post_status'] = apply_filters('archivist_post_status', ['publish'], $template);
 
             return $parameters;
